@@ -1,0 +1,10 @@
+{
+  "newline": "lf",
+  "edits": [
+    {
+      "file": "examples/silent-no-op/note.md",
+      "find": "updated: 2026-08-14",
+      "replace": "updated: 2026-08-20"
+    }
+  ]
+}

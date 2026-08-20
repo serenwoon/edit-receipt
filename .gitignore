@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+
+# 한 번 쓰고 버리는 편집 명세. 경로가 들어 있어서 안 올린다.
+readme-edits.json

@@ -1,0 +1,20 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: 시험
+        run: python -m unittest discover -s tests -v
+      - name: 사고 재현이 실제로 막히는지
+        shell: bash
+        run: |
+          python -m src examples/silent-no-op/spec.json && exit 1
+          echo "0건 매치를 막았다"
